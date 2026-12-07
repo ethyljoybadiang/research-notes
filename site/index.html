@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Notes</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23284b63'/><path d='M9 8h10a4 4 0 0 1 4 4v12H13a4 4 0 0 1-4-4z' fill='none' stroke='%23f6f1e7' stroke-width='2.2'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#/">Research&nbsp;Notes</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#/" data-nav="library">Library</a>
+        <a href="#/doc/synthesis/literature-review.md" data-nav="synthesis/literature-review.md">Literature review</a>
+        <a href="#/doc/questions.md" data-nav="questions.md">Questions</a>
+      </nav>
+      <a class="repo-link" id="repo-link" href="#" hidden>GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="app" aria-live="polite">
+    <p class="muted">Loading…</p>
+  </main>
+
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <form method="dialog" id="new-form">
+      <h2 id="new-title">Add a paper</h2>
+      <p class="muted small">Opens GitHub's editor with a new note filled in from the template. Commit it there and the site updates in a minute or two.</p>
+      <label>Title<input name="title" required autocomplete="off" placeholder="Deep Residual Learning for Image Recognition"></label>
+      <div class="row2">
+        <label>First author's surname<input name="author" required autocomplete="off" placeholder="He"></label>
+        <label>Year<input name="year" inputmode="numeric" pattern="\d{4}" autocomplete="off" placeholder="2016"></label>
+      </div>
+      <label>Citation key<input name="key" required pattern="[a-z0-9][a-z0-9_-]*" autocomplete="off" placeholder="he2016deep"></label>
+      <p class="hint small" id="key-hint"></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" value="cancel" id="new-cancel">Cancel</button>
+        <button type="submit" class="btn primary" value="ok">Open in GitHub</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

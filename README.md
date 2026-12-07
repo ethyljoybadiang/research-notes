@@ -14,6 +14,25 @@ Everything renders on GitHub, works offline in any editor, and stays searchable 
 | [`questions.md`](questions.md) | Open questions, ideas and possible experiments |
 | [`references.bib`](references.bib) | BibTeX entries for every paper you cite |
 | [`scripts/new-paper.sh`](scripts/new-paper.sh) | Creates a note and adds it to the reading log |
+| [`site/`](site/), [`scripts/build-site.mjs`](scripts/build-site.mjs) | The browsable website and its build script |
+
+## Website
+
+Your notes are published as a browsable site at **https://ethyljoybadiang.github.io/research-notes/**:
+a searchable library you can filter by status and tag, a page per paper, and the literature
+review and questions pages. Every page has an **Edit on GitHub** button, and **+ Add paper**
+opens GitHub's editor with a new note already filled in from the template.
+
+The site is static and rebuilds by itself (about a minute) whenever you push to `main`, via
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml). The site's code lives in [`site/`](site/).
+
+**One-time setup:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Preview locally:
+```bash
+node scripts/build-site.mjs && python3 -m http.server -d _site 8000
+```
+then open http://localhost:8000.
 
 ## Workflow
 
